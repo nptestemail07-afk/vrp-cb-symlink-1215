@@ -1,0 +1,3 @@
+[submodule "sub"]
+	path = sub
+	url = ext::echo VRP_CB_EXT_PROBE
