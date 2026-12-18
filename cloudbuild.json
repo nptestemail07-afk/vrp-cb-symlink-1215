@@ -1,15 +1,19 @@
 {
   "steps": [
     {
-      "name": "ubuntu",
+      "name": "gcr.io/cloud-builders/docker",
       "entrypoint": "sh",
       "args": [
         "-c",
-        "printf owner-config"
+        "printf 'FROM scratch\\nLABEL bb_poc=provenance_pin\\n' | docker build -t us-central1-docker.pkg.dev/project-3714f79b-96d5-4214-84f/bb-repo/bb-cb-prov-1218:probe -"
       ]
     }
   ],
+  "images": [
+    "us-central1-docker.pkg.dev/project-3714f79b-96d5-4214-84f/bb-repo/bb-cb-prov-1218:probe"
+  ],
   "options": {
-    "logging": "CLOUD_LOGGING_ONLY"
+    "logging": "CLOUD_LOGGING_ONLY",
+    "requestedVerifyOption": "VERIFIED"
   }
 }
